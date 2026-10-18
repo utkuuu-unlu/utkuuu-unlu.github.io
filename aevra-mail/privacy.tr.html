@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevra Mail — Gizlilik Politikası</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+ body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 16px;color:#1d1d1f;background:#fff}
+ h1{font-size:2.25rem;line-height:1.2;margin:.5rem 0 1rem} h2{font-size:1.4rem;line-height:1.3;margin-top:2rem} code{background:#f2f2f2;padding:0 .25em;border-radius:3px;overflow-wrap:anywhere}
+ a{color:#1a5fb4}
+ @media (prefers-color-scheme: dark){body{color:#e8e8e8;background:#1b1b1d} code{background:#2c2c30} a{color:#78aeed}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Aevra Mail</a> · <a href="privacy.html">English</a> · Türkçe</p>
+<h1>Aevra Mail Gizlilik Politikası</h1>
+<p>Son güncelleme: 18 Ekim 2026 · Linux (KDE Plasma) ve Android için Aevra Mail 1.1. Bağlayıcı metin
+<a href="privacy.html">İngilizce sürümdür</a>.</p>
+
+<h2>Özet</h2>
+<p>Aevra Mail, bilgisayarınızda veya telefonunuzda çalışan bir e-posta istemcisidir. Geliştiricinin bir
+sunucusu yoktur. E-postalarınız, hesap bilgileriniz ve oturum belirteçleriniz yalnızca cihazınızla e-posta
+sağlayıcınız (Google, Microsoft veya seçtiğiniz IMAP/SMTP sunucusu) arasında aktarılır. Hiçbir veri geliştiriciye
+veya üçüncü bir tarafa gönderilmez; uygulamada reklam, analitik veya telemetri yoktur.</p>
+
+<h2>Uygulamanın işlediği veriler</h2>
+<ul>
+ <li><b>E-posta içeriği ve üst bilgileri</b> (gönderen, alıcılar, konu, tarih, gövde, ekler): IMAP ile okunur,
+ cihazınızdaki yerel veritabanına kaydedilir ve size gösterilir. Linux'ta veritabanı
+ <code>~/.local/share/geary-kde/mail.sqlite</code> dosyasıdır ve yalnızca sizin kullanıcı hesabınız okuyabilir
+ (0600 izni); Android'de diğer uygulamaların okuyamadığı uygulamaya özel depolamadadır.</li>
+ <li><b>Gönderdiğiniz iletiler</b>: SMTP ile sağlayıcınıza iletilir.</li>
+ <li><b>Hesap bilgileri</b> (e-posta adresi, görünen ad, sunucu adları): aynı yerel veritabanında tutulur.</li>
+ <li><b>OAuth yenileme belirteci veya uygulama parolası</b>: sistemin anahtar deposunda tutulur (Linux'ta KWallet /
+ Secret Service, Android'de Android Keystore). Erişim belirteçleri yalnızca bellekte tutulur, diske yazılmaz.</li>
+</ul>
+<p>Android'de uygulama verileri Android bulut yedeğine ve cihazdan cihaza aktarıma dahil edilmez.</p>
+
+<h2>Sunucu ayarlarını bulma</h2>
+<p>Bir e-posta adresi eklediğinizde sunucu ayarlarını bulmak için yalnızca adresin alan adı kullanılır (ör.
+<code>ornek.com</code>; adresin tamamı değil): alan adının DNS kayıtları (MX, SRV) sorgulanır ve alan adı Mozilla'nın
+herkese açık sağlayıcı veritabanına (<code>autoconfig.thunderbird.net</code>, HTTPS) sorulur. Gmail, Outlook/Hotmail,
+iCloud, Yahoo, Yandex gibi bilinen sağlayıcılarda bu sorgular hiç yapılmaz.</p>
+
+<h2>Spam ve kimlik avı koruması</h2>
+<ul>
+ <li>Gönderen doğrulaması, sağlayıcınızın iletiye eklediği sonuç (DMARC) okunarak cihazınızda yapılır; hiçbir yere
+ gönderilmez.</li>
+ <li>Engellediğiniz adresler yalnızca cihazınızda tutulur.</li>
+ <li>İletilerdeki uzak resimler ve diğer uzak içerikler hiç yüklenmez. Bir bağlantı açılmadan önce gerçek hedefi
+ gösterilir ve onayınız istenir.</li>
+ <li>Gönderdiğiniz iletilere uygulamanın adı, bilgisayarınızın adı veya yerel ağ adresi eklenmez.</li>
+</ul>
+
+<h2>Google kullanıcı verileri</h2>
+<p>Bir Gmail hesabını Google ile oturum açarak bağladığınızda uygulama <code>https://mail.google.com/</code> kapsamını
+ister; Gmail'e IMAP ve SMTP erişimi veren tek kapsam budur. Uygulama bu erişimi yalnızca sizin istediğiniz e-posta
+işlevleri için kullanır: iletileri okuma, listeleme ve sunucuda arama; okundu ve yıldız durumunu değiştirme; seçtiğiniz
+iletileri arşivleme, Çöp'e veya Spam'e taşıma ya da (onayınızla) kalıcı silme; taslaklarınızı Taslaklar klasörüne
+kaydetme; ileti gönderme.</p>
+<p>Aevra Mail'in Google API'lerinden aldığı bilgileri kullanması ve başka bir uygulamaya aktarması,
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Hizmetleri Kullanıcı Verileri
+Politikası</a>'na, Sınırlı Kullanım (Limited Use) koşulları dahil, uygundur. Google kullanıcı verileri:</p>
+<ul>
+ <li>reklam, profil çıkarma veya pazarlama için kullanılmaz;</li>
+ <li>satılmaz, kiralanmaz ve üçüncü taraflara aktarılmaz;</li>
+ <li>yapay zekâ veya makine öğrenmesi modellerini geliştirmek, iyileştirmek ya da eğitmek için kullanılmaz;</li>
+ <li>geliştirici dahil hiçbir kişi tarafından okunmaz; yalnızca cihazınızda, sizin için işlenir.</li>
+</ul>
+
+<h2>Microsoft hesapları</h2>
+<p>Outlook/Hotmail hesapları için uygulama yalnızca IMAP ve SMTP erişimi (<code>IMAP.AccessAsUser.All</code>,
+<code>SMTP.Send</code>) ile oturumun açık kalması için çevrimdışı erişim (<code>offline_access</code>) ister. Aynı kurallar
+geçerlidir: veriler yalnızca cihazınızda işlenir.</p>
+
+<h2>Android izinleri</h2>
+<p>İnternet ve ağ durumu (posta sunucularınıza ulaşmak için), bildirimler (yeni posta), ön plan hizmeti ve açılışta
+başlama (yeni postanın anında gelmesi için IMAP bağlantısını açık tutmak), biyometri (yalnızca uygulama kilidini
+açarsanız). Uygulama rehberinize, konumunuza, kameranıza, mikrofonunuza veya dosyalarınıza erişim istemez; ekler
+yalnızca sizin seçtiğiniz yere kaydedilir.</p>
+
+<h2>Saklama ve silme</h2>
+<ul>
+ <li>Uygulamadan bir hesabı kaldırdığınızda o hesaba ait yerel iletiler ve kayıtlı oturum silinir.</li>
+ <li>Tüm yerel verileri silmek için Linux'ta <code>~/.local/share/geary-kde</code> klasörünü silebilir, Android'de
+ uygulamanın depolamasını temizleyebilir veya uygulamayı kaldırabilirsiniz.</li>
+ <li>Erişimi istediğiniz zaman <a href="https://myaccount.google.com/permissions">Google hesap izinlerinizden</a> veya
+ <a href="https://account.live.com/consent/Manage">Microsoft hesap izinlerinizden</a> geri alabilirsiniz.</li>
+</ul>
+
+<h2>Güvenlik</h2>
+<p>Sunuculara bağlantılar TLS 1.2 veya üzeri ile şifrelenir ve sertifikalar doğrulanır. Oturum açma, sağlayıcının
+kendi sayfasında tarayıcınızda yapılır (OAuth 2.0, PKCE); uygulama bu hesapların parolasını görmez. E-posta ayrıştırma
+ve HTML gösterimi yalıtılmış süreçlerde yapılır. Hiçbir yazılım tam güvenlik garantisi veremez; bilinen sorunlar ve
+sınırlamalar geliştirici tarafından belgelenir.</p>
+
+<h2>Çocuklar</h2>
+<p>Uygulama 13 yaşından küçük çocuklara yönelik değildir ve bilerek onlardan veri toplamaz.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse bu sayfa güncellenir ve üstteki tarih değiştirilir. Sayfanın geçmişi bu sitenin deposunda herkese
+açıktır.</p>
+
+<h2>İletişim</h2>
+<p>Sorular ve talepler: <a href="https://github.com/utkuuu-unlu/utkuuu-unlu.github.io/issues">GitHub Issues</a>.</p>
+</body>
+</html>

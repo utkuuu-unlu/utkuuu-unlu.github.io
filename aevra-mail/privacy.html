@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevra Mail — Privacy Policy</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+ body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 16px;color:#1d1d1f;background:#fff}
+ h1{font-size:2.25rem;line-height:1.2;margin:.5rem 0 1rem} h2{font-size:1.4rem;line-height:1.3;margin-top:2rem} code{background:#f2f2f2;padding:0 .25em;border-radius:3px;overflow-wrap:anywhere}
+ a{color:#1a5fb4}
+ @media (prefers-color-scheme: dark){body{color:#e8e8e8;background:#1b1b1d} code{background:#2c2c30} a{color:#78aeed}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Aevra Mail</a> · English · <a href="privacy.tr.html">Türkçe</a></p>
+<h1>Aevra Mail Privacy Policy</h1>
+<p>Last updated: 18 October 2026 · applies to Aevra Mail 1.1 for Linux (KDE Plasma) and Android</p>
+
+<h2>Summary</h2>
+<p>Aevra Mail is an email client that runs on your computer or phone. The developer runs no servers.
+Your mail, account details and sign-in tokens travel only between your device and your mail provider (Google,
+Microsoft or the IMAP/SMTP server you choose). Nothing is sent to the developer or to any other third party. The app
+contains no advertising, analytics or telemetry.</p>
+
+<h2>Data the app handles</h2>
+<ul>
+ <li><b>Email content and headers</b> (sender, recipients, subject, date, body, attachments): read over IMAP, stored in
+ a local database on your device and shown to you. On Linux the database is
+ <code>~/.local/share/geary-kde/mail.sqlite</code>, readable only by your user account (permission 0600); on Android it
+ is in the app's private storage, which other apps cannot read.</li>
+ <li><b>Messages you send</b>: delivered to your provider over SMTP.</li>
+ <li><b>Account details</b> (email address, display name, server names): stored in the same local database.</li>
+ <li><b>OAuth refresh tokens or app passwords</b>: stored in the system's secret store (KWallet / Secret Service on
+ Linux, Android Keystore on Android). Access tokens are kept in memory only and never written to disk.</li>
+</ul>
+<p>On Android, the app's data is excluded from Android cloud backup and device-to-device transfer.</p>
+
+<h2>Looking up server settings</h2>
+<p>When you add an email address, only its domain (for example <code>example.com</code>, not the full address) is used
+to find the server settings: the domain's DNS records (MX, SRV) are queried and the domain is looked up in Mozilla's
+public provider database (<code>autoconfig.thunderbird.net</code>, over HTTPS). For well-known providers such as Gmail,
+Outlook/Hotmail, iCloud, Yahoo and Yandex these lookups are not made at all.</p>
+
+<h2>Spam and phishing protection</h2>
+<ul>
+ <li>Sender authentication is checked on your device by reading the result (DMARC) that your provider adds to the
+ message; nothing is sent anywhere.</li>
+ <li>Addresses you block are stored only on your device.</li>
+ <li>Remote images and other remote content in messages are never loaded. Before a link opens, the app shows its real
+ destination and asks you to confirm.</li>
+ <li>Messages you send do not contain the app's name or your computer's name or local network address.</li>
+</ul>
+
+<h2>Google user data</h2>
+<p>When you connect a Gmail account with Google sign-in, the app requests the <code>https://mail.google.com/</code>
+scope, the only scope that grants IMAP and SMTP access to Gmail. The app uses this access only for the email
+features you ask for: reading, listing and searching messages on the server; changing read and starred status;
+archiving, moving to Trash or Spam, or (after you confirm) permanently deleting the messages you choose; saving your
+drafts to the Drafts folder; and sending messages.</p>
+<p>Aevra Mail's use and transfer to any other app of information received from Google APIs will adhere to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including the Limited Use requirements. Google user data:</p>
+<ul>
+ <li>is not used for advertising, profiling or marketing;</li>
+ <li>is not sold, rented or transferred to third parties;</li>
+ <li>is not used to develop, improve or train AI or machine-learning models;</li>
+ <li>is not read by any person, including the developer: it is processed only on your device, for you.</li>
+</ul>
+
+<h2>Microsoft accounts</h2>
+<p>For Outlook/Hotmail accounts the app requests only IMAP and SMTP access (<code>IMAP.AccessAsUser.All</code>,
+<code>SMTP.Send</code>) and offline access (<code>offline_access</code>) so it can stay signed in. The same rules apply:
+the data is processed only on your device.</p>
+
+<h2>Android permissions</h2>
+<p>Internet and network state (to reach your mail servers), notifications (new mail), a foreground service and
+starting at boot (to keep the IMAP connection open so new mail arrives instantly), and biometrics (only if you turn on
+the app lock). The app does not request access to your contacts, location, camera, microphone or files; attachments
+are saved only where you choose.</p>
+
+<h2>Retention and deletion</h2>
+<ul>
+ <li>When you remove an account in the app, that account's local messages and its stored sign-in are deleted.</li>
+ <li>To delete all local data: on Linux, delete the <code>~/.local/share/geary-kde</code> folder; on Android, clear the
+ app's storage or uninstall the app.</li>
+ <li>You can revoke access at any time in your
+ <a href="https://myaccount.google.com/permissions">Google account permissions</a> or your
+ <a href="https://account.live.com/consent/Manage">Microsoft account permissions</a>.</li>
+</ul>
+
+<h2>Security</h2>
+<p>Connections to mail servers are encrypted with TLS 1.2 or newer and certificates are verified. Sign-in happens on
+the provider's own page in your browser (OAuth 2.0 with PKCE); the app never sees your password for those accounts.
+Email parsing and HTML display run in isolated processes. No software can guarantee complete security; known issues
+and limitations are documented by the developer.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children under 13 and does not knowingly collect data from them.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, this page is updated and the date above is changed. The history of this page is public
+in this website's repository.</p>
+
+<h2>Contact</h2>
+<p>Questions and requests: <a href="https://github.com/utkuuu-unlu/utkuuu-unlu.github.io/issues">GitHub Issues</a>.</p>
+</body>
+</html>
